@@ -34,7 +34,7 @@
     "@types/node": "^26.6.6",
     "@types/express": "^5.0.6",
     "@types/ws": "^8.18.2",
-    "aedes": "1.2.0",
+    "aedes": "2.1.0",
     "typescript": "^7.0.2"
   }
 }
