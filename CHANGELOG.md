@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-24
+
+### Security
+- Updated the locked `cross-spawn` and `hono` dependencies to address npm audit findings.
+
+### Changed
+- Consolidated the reviewed MQTT, WebSocket, Node type, Aedes test broker, FastMCP and pinned setup-node action updates.
+- Improved the README with an architecture diagram, local verification commands, and demo/security boundaries.
+
 ## [1.1.2] - 2026-11-26
 
 ### Fixed
@@ -48,6 +57,9 @@ its background colour from MQTT messages. The application code is unchanged in t
   (`@modelcontextprotocol/sdk`, `hono`, `qs`, `ws`, `body-parser` and others); `package.json`
   ranges for runtime dependencies are unchanged.
 
-[Unreleased]: https://github.com/sergiudanstan/mqtt-mcp-server/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/sergiudanstan/mqtt-mcp-server/compare/v1.1.3...HEAD
 [1.1.1]: https://github.com/sergiudanstan/mqtt-mcp-server/releases/tag/v1.1.1
 [1.1.0]: https://github.com/sergiudanstan/mqtt-mcp-server/releases/tag/v1.1.0
+
+[1.1.3]: https://github.com/sergiudanstan/mqtt-mcp-server/releases/tag/v1.1.3
+[1.1.2]: https://github.com/sergiudanstan/mqtt-mcp-server/releases/tag/v1.1.2
