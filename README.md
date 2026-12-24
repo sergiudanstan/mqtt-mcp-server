@@ -7,7 +7,21 @@
 
 An MCP (Model Context Protocol) server that provides MQTT client functionality. This allows Claude to interact with MQTT brokers - publishing messages, subscribing to topics, and managing connections.
 
-Available in **both TypeScript (Node.js)** and **Python (FastMCP)** versions!
+Available in **TypeScript (Node.js)** and **Python (FastMCP)**.
+
+**[Download a release](https://github.com/sergiudanstan/mqtt-mcp-server/releases)** · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[MCP client] <-->|MCP| B[TypeScript or Python server]
+  B <-->|MQTT| C[MQTT broker]
+  C <-->|MQTT| D[Web demo server]
+  D <-->|HTTP and WebSocket| E[Browser color dashboard]
+```
+
+The two MCP implementations are alternatives. The TypeScript web application is a separate demonstration client, not required for MCP tools. The web demo is unauthenticated and is not a production device-control gateway.
 
 ## Features
 
@@ -29,13 +43,35 @@ Available in **both TypeScript (Node.js)** and **Python (FastMCP)** versions!
 ### TypeScript Version (Local)
 
 ```bash
-npm install
+npm ci --ignore-scripts
 npm run build
 ```
 
 ### Python Version (FastMCP Cloud)
 
 See [FASTMCP_DEPLOYMENT.md](FASTMCP_DEPLOYMENT.md) for one-click cloud deployment!
+
+## Reproducible verification
+
+From the repository root, with Node.js 24 for the TypeScript CI target:
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm audit --audit-level=low
+```
+
+The Node integration tests start an in-process MQTT broker on loopback and exercise MCP over stdio plus the HTTP/WebSocket color demo. For the Python implementation, use Python 3.13 (the CI target):
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install pytest
+python -m pytest -q tests
+```
+
+The Python tests emulate the MQTT client; no public broker, hardware or paid AI calls are needed for either suite. CI also runs dependency audits and CodeQL.
 
 ## Usage
 

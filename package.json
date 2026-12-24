@@ -1,6 +1,6 @@
 {
   "name": "mqtt-mcp-server",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "An MCP server that provides MQTT client functionality",
   "type": "module",
   "main": "build/index.js",
@@ -26,15 +26,15 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
-    "mqtt": "^5.16.1",
     "express": "^5.3.0",
-    "ws": "^8.23.0"
+    "mqtt": "^5.18.1",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
     "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
     "@types/ws": "^8.18.2",
-    "aedes": "1.2.0",
+    "aedes": "2.1.0",
     "typescript": "^7.0.2"
   }
 }
